@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHADOW PAYMENT - Metode Pembayaran</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS Gaya - Terinspirasi dari tampilan yang Anda minta */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0f0c1f 0%, #1a1035 50%, #0d0b1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animasi Latar Belakang (mirip dengan link) */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            animation: rotateBg 30s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(18, 18, 28, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 30px 25px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(157, 78, 221, 0.3) inset;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #d4b0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(180, 130, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .header h2 {
+            color: #b7a4d4;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            word-break: break-word;
+        }
+
+        .header .subtitle {
+            color: #8e7db3;
+            margin-top: 15px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.05);
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        /* QRIS Section */
+        .qris-section {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 35px;
+            padding: 25px 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #ffd966;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .section-title i {
+            font-size: 2rem;
+            color: #b87cff;
+        }
+
+        .qris-image-container {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0 20px 0;
+        }
+
+        .qris-image {
+            width: 220px;
+            height: 220px;
+            background: white;
+            border-radius: 25px;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.5);
+            border: 3px solid gold;
+        }
+
+        .qris-image img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        }
+
+        .qris-instruction {
+            text-align: center;
+            color: #ccc;
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            border: 1px dashed #555;
+        }
+
+        /* DANA Section */
+        .dana-section {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 35px;
+            padding: 25px 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .dana-detail {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 20px;
+            border-radius: 60px;
+            margin-top: 15px;
+            border: 1px solid cyan;
+        }
+
+        .dana-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(145deg, #0080ff, #00c3ff);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: black;
+            box-shadow: 0 0 20px #00a6ff;
+        }
+
+        .dana-number {
+            flex: 1;
+        }
+
+        .dana-number h3 {
+            color: #0ff;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .dana-number p {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+            word-break: break-word;
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid cyan;
+            color: cyan;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 20px cyan;
+        }
+
+        /* Keterangan Tambahan */
+        .info-footer {
+            text-align: center;
+            color: #9b87b3;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+        .info-footer i {
+            color: gold;
+            margin: 0 3px;
+        }
+
+        /* Responsif */
+        @media (max-width: 450px) {
+            .container { padding: 20px 15px; }
+            .header h1 { font-size: 2.2rem; }
+            .qris-image { width: 180px; height: 180px; }
+            .dana-detail { gap: 10px; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SHADOW OFC</h1>
+            <h2>PAYMENT SHADOW</h2>
+            <div class="subtitle">
+                <i class="fas fa-bolt" style="color: gold;"></i> 
+                SILAKAN PILIH METODE PEMBAYARAN 
+                <i class="fas fa-bolt" style="color: gold;"></i>
+            </div>
+        </div>
+
+        <!-- Metode QRIS (Tersedia) -->
+        <div class="qris-section">
+            <div class="section-title">
+                <i class="fas fa-qrcode"></i>
+                <span>QRIS</span>
+                <span style="margin-left: auto; font-size: 0.9rem; background: green; padding: 5px 12px; border-radius: 30px; color: white;">✓ Tersedia</span>
+            </div>
+            <div class="qris-image-container">
+                <div class="qris-image">
+                    <!-- Ganti src dengan link QRIS Anda -->
+                    <img src="https://i.ibb.co.com/T5tnK4q/image.png" alt="QRIS KAYZ">
+                </div>
+            </div>
+            <div class="qris-instruction">
+                <i class="fas fa-camera" style="margin-right: 8px;"></i> Scan kode QR di atas dengan aplikasi pembayaran (DANA, OVO, GoPay, Mobile Banking)
+            </div>
+        </div>
+
+        <!-- Metode DANA (Tersedia) -->
+        <div class="dana-section">
+            <div class="section-title">
+                <i class="fas fa-wallet"></i>
+                <span>DANA</span>
+                <span style="margin-left: auto; font-size: 0.9rem; background: green; padding: 5px 12px; border-radius: 30px; color: white;">✓ Tersedia</span>
+            </div>
+            <div class="dana-detail">
+                <div class="dana-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="dana-number">
+                    <h3><i class="fas fa-check-circle" style="color: #0f0;"></i> Nomor DANA Aktif</h3>
+                    <p>081958220526</p>
+                </div>
+                <div class="copy-btn" onclick="copyDANA()" title="Salin Nomor">
+                    <i class="fas fa-copy"></i>
+                </div>
+            </div>
+            <p style="color: #aaa; text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                <i class="fas fa-exclamation-triangle" style="color: orange;"></i> 
+                Klik ikon copy, lalu tempel di aplikasi DANA.
+            </p>
+        </div>
+
+        <!-- Catatan: Metode lain tidak tersedia (seperti di website asli) -->
+        <div style="background: rgba(0,0,0,0.3); border-radius: 25px; padding: 15px; margin-top: 10px; border: 1px solid rgba(255,0,0,0.2);">
+            <p style="display: flex; align-items: center; gap: 10px; color: #ff9999;">
+                <i class="fas fa-times-circle" style="color: red;"></i> 
+                <span style="font-weight: 300;">OVO, GOPAY, BCA, MANDIRI: <span style="color: red; font-weight: bold;">Tidak Tersedia</span></span>
+            </p>
+        </div>
+
+        <div class="info-footer">
+            <i class="fas fa-shield-alt"></i> Klik TRX? Klik Daftar di Bawah <i class="fas fa-shield-alt"></i> <br>
+            <span style="display: inline-block; margin-top: 10px; background: rgba(255,215,0,0.2); padding: 8px 20px; border-radius: 30px;">
+                <i class="fab fa-telegram"></i> Telegram: @kayzofc
+            </span>
+        </div>
+    </div>
+
+    <script>
+        function copyDANA() {
+            const danaNumber = "081958220526";
+            // Menggunakan Clipboard API modern
+            navigator.clipboard.writeText(danaNumber).then(() => {
+                // Membuat notifikasi sederhana (alert bisa diganti dengan toast)
+                alert("✅ Nomor DANA berhasil disalin: " + danaNumber);
+            }).catch(err => {
+                console.error('Gagal menyalin: ', err);
+                alert("❌ Gagal menyalin. Silakan salin manual: " + danaNumber);
+            });
+        }
+    </script>
+</body>
+</html>
